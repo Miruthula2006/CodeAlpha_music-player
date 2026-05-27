@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeDeck Music Player</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stage-lights" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <main class="music-app">
+    <section class="deck" aria-label="Music player">
+      <div class="disc-wrap">
+        <div class="disc" id="disc">
+          <div class="disc-core"></div>
+        </div>
+        <div class="equalizer" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="track-copy">
+        <p class="kicker">VibeDeck</p>
+        <h1 id="songTitle">Choose your songs</h1>
+        <p id="artistName">Upload MP3, WAV, OGG, or M4A files to start.</p>
+      </div>
+
+      <audio id="audioPlayer" preload="metadata"></audio>
+
+      <div class="time-row">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+
+      <input
+        class="progress"
+        id="progressBar"
+        type="range"
+        min="0"
+        max="100"
+        value="0"
+        aria-label="Song progress"
+      >
+
+      <div class="controls" aria-label="Playback controls">
+        <button type="button" id="prevButton" aria-label="Previous song">Prev</button>
+        <button type="button" class="play-button" id="playButton" aria-label="Play song">Play</button>
+        <button type="button" id="nextButton" aria-label="Next song">Next</button>
+      </div>
+
+      <div class="settings">
+        <label class="volume-control" for="volumeControl">
+          <span>Volume</span>
+          <input id="volumeControl" type="range" min="0" max="1" step="0.01" value="0.8">
+        </label>
+
+        <button type="button" class="autoplay active" id="autoplayButton" aria-pressed="true">
+          Autoplay On
+        </button>
+      </div>
+    </section>
+
+    <aside class="library" aria-label="Song library">
+      <div class="library-top">
+        <p class="kicker">Your Library</p>
+        <h2>Playlist</h2>
+      </div>
+
+      <div class="upload-box">
+        <input id="songPicker" type="file" accept="audio/*" multiple>
+        <label for="songPicker">Add Songs</label>
+        <input id="folderPicker" type="file" accept="audio/*" multiple webkitdirectory directory>
+        <label for="folderPicker">Add Folder</label>
+        <p>Place your music in the <strong>songs</strong> folder, then select those files or the folder here.</p>
+      </div>
+
+      <div class="playlist" id="playlist">
+        <div class="empty-state">No songs loaded yet.</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
